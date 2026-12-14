@@ -4,133 +4,491 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#103c30">
-<meta name="description" content="Wedding invitation of Akhil Noah and Amina Noureen, 2–3 January 2027.">
 
 <title>Akhil Noah & Amina Noureen | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --green:#103c30;
-  --deep:#071f19;
-  --gold:#d4af37;
-  --goldlight:#f5df9a;
-  --cream:#faf6ec;
-  --text:#34443d;
+:root {
+  --green: #103c30;
+  --dark: #071f19;
+  --gold: #d4af37;
+  --gold-light: #f5df9a;
+  --cream: #faf6ec;
+  --text: #34443d;
 }
 
-*{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-html{
-  scroll-behavior:smooth;
+html {
+  scroll-behavior: smooth;
 }
 
-body{
-  font-family:'Poppins',sans-serif;
-  background:var(--cream);
-  color:var(--text);
-  overflow-x:hidden;
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
 }
 
-body.locked{
-  overflow:hidden;
+body.locked {
+  overflow: hidden;
 }
 
-h1,h2,h3{
-  font-family:'Playfair Display',serif;
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
 }
 
-button,a{
-  -webkit-tap-highlight-color:transparent;
+/* OPENING SCREEN */
+
+#opening-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  overflow-y: auto;
+  background: linear-gradient(145deg, #071f19, #174a37, #071f19);
+  color: white;
+  text-align: center;
+  transition: opacity 0.7s ease;
 }
 
-button:focus-visible,a:focus-visible{
-  outline:3px solid var(--gold);
-  outline-offset:4px;
+#opening-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* OPENING INVITATION */
-
-#opening-screen{
-  position:fixed;
-  inset:0;
-  z-index:9999;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:
-    radial-gradient(circle at 50% 20%,#34624b 0%,transparent 50%),
-    linear-gradient(145deg,#071f19,#174a37,#071f19);
-  color:white;
-  text-align:center;
-  transition:opacity 1s ease,visibility 1s ease;
-  overflow-y:auto;
+.invite-box {
+  width: 100%;
+  max-width: 500px;
+  padding: 45px 25px;
+  border: 2px solid var(--gold);
+  border-radius: 180px 180px 20px 20px;
+  background: rgba(255,255,255,0.04);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
 }
 
-#opening-screen.hidden{
-  opacity:0;
-  visibility:hidden;
-  pointer-events:none;
+.moon {
+  font-size: 65px;
+  color: var(--gold-light);
+  margin-bottom: 15px;
 }
 
-.invite-box{
-  position:relative;
-  width:100%;
-  max-width:530px;
-  padding:45px 28px;
-  border:1px solid var(--gold);
-  background:rgba(255,255,255,.045);
-  box-shadow:0 20px 80px rgba(0,0,0,.35);
-  border-radius:180px 180px 18px 18px;
-  animation:appear 1.4s ease both;
+.arabic {
+  font-size: clamp(20px, 4vw, 27px);
+  color: var(--gold-light);
+  line-height: 1.8;
+  margin-bottom: 20px;
 }
 
-.invite-box::before{
-  content:"";
-  position:absolute;
-  inset:9px;
-  border:1px solid rgba(212,175,55,.45);
-  border-radius:175px 175px 12px 12px;
-  pointer-events:none;
+.small-title {
+  color: var(--gold-light);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
 }
 
-.open-crescent{
-  font-size:65px;
-  color:var(--goldlight);
-  margin-bottom:12px;
-  text-shadow:0 0 35px rgba(245,
-<!-- HERO SECTION -->
+.script-name {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 9vw, 76px);
+  font-weight: 400;
+  color: var(--gold-light);
+  line-height: 1.25;
+}
+
+.ampersand {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  margin: 8px 0;
+}
+
+.open-description {
+  font-size: 13px;
+  line-height: 2;
+  margin: 25px auto;
+  max-width: 370px;
+}
+
+.gold-button {
+  display: inline-block;
+  padding: 15px 35px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(120deg, #b58a25, #f7e1a0, #b58a25);
+  color: #173126;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.gold-button:hover {
+  filter: brightness(1.08);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 70px 25px;
+  background: linear-gradient(145deg, #071f19, #164734, #09271f);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero-frame {
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(212,175,55,0.6);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 750px;
+}
+
+.hero-arch {
+  padding: 65px 25px 50px;
+  border: 1px solid rgba(212,175,55,0.6);
+  border-radius: 250px 250px 15px 15px;
+  background: rgba(255,255,255,0.025);
+}
+
+.hero-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(54px, 11vw, 95px);
+  font-weight: 400;
+  color: var(--gold-light);
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.hero-subtitle {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gold-light);
+  margin: 20px 0;
+}
+
+.hero-text {
+  font-size: 14px;
+  line-height: 2.1;
+  max-width: 550px;
+  margin: 20px auto;
+}
+
+.host-names {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 4vw, 26px);
+  color: var(--gold-light);
+  line-height: 1.8;
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 23px;
+  margin: 20px 0;
+}
+
+/* SECTIONS */
+
+.section {
+  padding: 85px 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 5vw, 42px);
+  color: var(--green);
+  margin-bottom: 20px;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a58132;
+  margin-bottom: 15px;
+}
+
+.card {
+  max-width: 900px;
+  margin: auto;
+  padding: 45px 30px;
+  background: #fffdf8;
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+}
+
+.card p {
+  line-height: 2.1;
+}
+
+.dark-section {
+  background: linear-gradient(145deg, #08251c, #164936, #08251c);
+  color: white;
+}
+
+.dark-section .section-title {
+  color: var(--gold-light);
+}
+
+/* FAMILY */
+
+.family-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 950px;
+  margin: 35px auto 0;
+}
+
+.family-card {
+  padding: 45px 25px;
+  background: #fffdf8;
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 18px;
+}
+
+.family-card h3 {
+  color: var(--green);
+  font-size: 27px;
+  margin: 15px 0;
+}
+
+.family-card p {
+  line-height: 2;
+  font-size: 14px;
+}
+
+.family-name {
+  color: #98752b;
+  font-weight: 600;
+}
+
+/* EVENTS */
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 950px;
+  margin: 40px auto 0;
+}
+
+.event-card {
+  background: #fffdf8;
+  color: var(--text);
+  padding: 45px 25px;
+  border-radius: 18px;
+  border: 1px solid var(--gold);
+}
+
+.event-card h3 {
+  color: var(--green);
+  font-size: 27px;
+  margin-bottom: 20px;
+}
+
+.event-date {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  color: #a58132;
+  margin: 15px 0;
+}
+
+.event-card p {
+  line-height: 2;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 35px;
+}
+
+.time-box {
+  width: 125px;
+  padding: 24px 12px;
+  background: white;
+  border: 1px solid rgba(212,175,55,0.5);
+  border-radius: 15px;
+}
+
+.time-box span {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 39px;
+  color: var(--green);
+}
+
+.time-box small {
+  color: #8a723e;
+  text-transform: uppercase;
+}
+
+#countdown-status {
+  margin-top: 25px;
+  color: var(--green);
+}
+
+/* LOCATION */
+
+.map-button {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  padding: 15px 35px;
+  border-radius: 40px;
+  text-decoration: none;
+  margin-top: 25px;
+}
+
+/* FOOTER */
+
+.footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.footer h2 {
+  color: var(--gold-light);
+  font-size: clamp(25px, 5vw, 37px);
+}
+
+.footer p {
+  max-width: 600px;
+  margin: 20px auto;
+  line-height: 2;
+}
+
+.footer-names {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(38px, 7vw, 56px);
+  color: var(--gold-light);
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .section {
+    padding: 65px 17px;
+  }
+
+  .family-grid,
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 60px 15px;
+  }
+
+  .hero-frame {
+    inset: 10px;
+  }
+
+  .hero-arch {
+    padding: 60px 17px 40px;
+  }
+
+  .card {
+    padding: 35px 20px;
+  }
+
+  .time-box {
+    width: calc(50% - 12px);
+    max-width: 140px;
+  }
+
+  .invite-box {
+    padding: 35px 18px;
+  }
+}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- OPENING SCREEN -->
+
+<div id="opening-screen">
+  <div class="invite-box">
+
+    <div class="moon">☾</div>
+
+    <div class="arabic" lang="ar" dir="rtl">
+      بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+    </div>
+
+    <p class="small-title">The Wedding Invitation</p>
+
+    <h1 class="script-name">Akhil Noah</h1>
+    <div class="ampersand">&</div>
+    <h1 class="script-name">Amina Noureen</h1>
+
+    <p class="open-description">
+      Mr. Musthak Moosa & Mrs. Tanzeem Musthak
+      cordially invite you and your family
+      to celebrate the Nikkah and Wedding Ceremony
+      of their beloved son.
+    </p>
+
+    <button class="gold-button" id="openInvite" type="button">
+      Open Invitation
+    </button>
+
+  </div>
+</div>
+
+<!-- HERO -->
 
 <section class="hero" id="home">
 
   <div class="hero-frame"></div>
 
-  <div class="lantern left" aria-hidden="true">✧</div>
-  <div class="lantern right" aria-hidden="true">✧</div>
-
   <div class="hero-content">
 
     <div class="hero-arch">
 
-      <div class="hero-moon">☾</div>
+      <div class="moon">☾</div>
 
       <div class="arabic" lang="ar" dir="rtl">
         بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
       </div>
 
-      <p class="hero-subtitle">
-        A BLESSED BEGINNING
-      </p>
+      <p class="hero-subtitle">A BLESSED BEGINNING</p>
 
       <h1 class="hero-title">Akhil Noah</h1>
 
-      <div class="hero-and">&</div>
+      <div class="ampersand">&</div>
 
       <h1 class="hero-title">Amina Noureen</h1>
 
@@ -140,24 +498,18 @@ button:focus-visible,a:focus-visible{
         With the blessings of Almighty Allah
       </p>
 
-      <p class="hero-hosts">
+      <p class="host-names">
         Mr. Musthak Moosa
-        <br>
-        &
-        <br>
+        <br>&<br>
         Mrs. Tanzeem Musthak
       </p>
 
       <p class="hero-text">
         Cordially invite you and your family
         to grace the Nikkah and Wedding Ceremony
-        of their beloved son
-        <br>
-        <strong>Akhil Noah</strong>
-        <br>
-        with
-        <br>
-        <strong>Amina Noureen</strong>
+        of their beloved son,
+        <strong>Akhil Noah</strong>,
+        with <strong>Amina Noureen</strong>.
       </p>
 
       <p class="hero-text">
@@ -167,7 +519,7 @@ button:focus-visible,a:focus-visible{
       </p>
 
       <a href="#invitation" class="gold-button">
-        Explore Our Invitation ↓
+        Explore Invitation ↓
       </a>
 
     </div>
@@ -176,20 +528,15 @@ button:focus-visible,a:focus-visible{
 
 </section>
 
-
 <!-- FORMAL INVITATION -->
 
 <section class="section" id="invitation">
 
-  <div class="card reveal">
+  <div class="card">
 
-    <p class="section-label">
-      With Love & Blessings
-    </p>
+    <p class="section-label">With Love & Blessings</p>
 
-    <h2 class="section-title">
-      A Heartfelt Invitation
-    </h2>
+    <h2 class="section-title">A Heartfelt Invitation</h2>
 
     <div class="ornament">❀ ✦ ❀</div>
 
@@ -202,9 +549,7 @@ button:focus-visible,a:focus-visible{
 
     <p>
       <strong>Mr. Musthak Moosa</strong>
-      <br>
-      &
-      <br>
+      <br>&<br>
       <strong>Mrs. Tanzeem Musthak</strong>
     </p>
 
@@ -219,15 +564,11 @@ button:focus-visible,a:focus-visible{
 
     <br>
 
-    <h2 class="section-title">
-      Akhil Noah
-    </h2>
+    <h2 class="section-title">Akhil Noah</h2>
 
     <p>with</p>
 
-    <h2 class="section-title">
-      Amina Noureen
-    </h2>
+    <h2 class="section-title">Amina Noureen</h2>
 
     <p>
       Daughter of Late Sadique COT
@@ -247,49 +588,34 @@ button:focus-visible,a:focus-visible{
 
 </section>
 
-
 <!-- QURAN VERSE -->
 
-<section class="section section-dark">
+<section class="section dark-section">
 
-  <div class="reveal">
+  <p class="section-label">A Divine Blessing</p>
 
-    <p class="section-label">
-      A Divine Blessing
-    </p>
+  <h2 class="section-title">
+    Love, Mercy & Togetherness
+  </h2>
 
-    <h2 class="section-title">
-      Love, Mercy & Togetherness
-    </h2>
+  <div class="ornament">✦</div>
 
-    <div class="ornament">✦</div>
+  <p style="max-width:750px;margin:auto;line-height:2.3;font-size:17px;">
+    "And among His signs is that He created
+    for you spouses from among yourselves
+    that you may find tranquility in them;
+    and He placed between you affection and mercy."
+  </p>
 
-    <p style="
-      max-width:750px;
-      margin:auto;
-      line-height:2.3;
-      font-size:17px;
-    ">
+  <br>
 
-      "And among His signs is that He created
-      for you spouses from among yourselves
-      that you may find tranquility in them;
-      and He placed between you affection and mercy."
-
-    </p>
-
-    <br>
-
-    <p style="color:var(--goldlight);">
-      The Holy Qur'an | Surah Ar-Rum 30:21
-    </p>
-
-  </div>
+  <p style="color:var(--gold-light);">
+    The Holy Qur'an | Surah Ar-Rum 30:21
+  </p>
 
 </section>
 
-
-<!-- FAMILY SECTION -->
+<!-- FAMILY -->
 
 <section class="section" id="family">
 
@@ -297,17 +623,13 @@ button:focus-visible,a:focus-visible{
     Two Families, One Beautiful Beginning
   </p>
 
-  <h2 class="section-title">
-    Our Beloved Families
-  </h2>
+  <h2 class="section-title">Our Beloved Families</h2>
 
   <div class="ornament">❀ ✦ ❀</div>
 
   <div class="family-grid">
 
-    <!-- GROOM FAMILY -->
-
-    <div class="family-card reveal">
+    <div class="family-card">
 
       <p class="section-label">The Groom</p>
 
@@ -317,35 +639,21 @@ button:focus-visible,a:focus-visible{
 
       <p>Beloved son of</p>
 
-      <p class="family-name">
-        Mr. Musthak Moosa
-      </p>
-
+      <p class="family-name">Mr. Musthak Moosa</p>
       <p>&</p>
-
-      <p class="family-name">
-        Mrs. Tanzeem Musthak
-      </p>
+      <p class="family-name">Mrs. Tanzeem Musthak</p>
 
       <br>
 
       <p>Beloved grandson of</p>
 
-      <p class="family-name">
-        Late CKK Ahamed
-      </p>
-
+      <p class="family-name">Late CKK Ahamed</p>
       <p>&</p>
-
-      <p class="family-name">
-        Late APC Moosa
-      </p>
+      <p class="family-name">Late APC Moosa</p>
 
     </div>
 
-    <!-- BRIDE FAMILY -->
-
-    <div class="family-card reveal">
+    <div class="family-card">
 
       <p class="section-label">The Bride</p>
 
@@ -355,23 +663,16 @@ button:focus-visible,a:focus-visible{
 
       <p>Beloved daughter of</p>
 
-      <p class="family-name">
-        Late Sadique COT
-      </p>
-
+      <p class="family-name">Late Sadique COT</p>
       <p>&</p>
-
-      <p class="family-name">
-        Mrs. Laila M
-      </p>
+      <p class="family-name">Mrs. Laila M</p>
 
       <br>
 
       <p>
         With the love and blessings
         of our families,
-        we begin this beautiful journey
-        together.
+        we begin this beautiful journey together.
       </p>
 
     </div>
@@ -380,18 +681,13 @@ button:focus-visible,a:focus-visible{
 
 </section>
 
+<!-- EVENTS -->
 
-<!-- WEDDING EVENTS -->
+<section class="section dark-section" id="events">
 
-<section class="section section-dark" id="events">
+  <p class="section-label">Save The Dates</p>
 
-  <p class="section-label">
-    Save The Dates
-  </p>
-
-  <h2 class="section-title">
-    Wedding Celebrations
-  </h2>
+  <h2 class="section-title">Wedding Celebrations</h2>
 
   <div class="ornament">❀ ✦ ❀</div>
 
@@ -402,35 +698,23 @@ button:focus-visible,a:focus-visible{
 
   <div class="event-grid">
 
-    <!-- NIKKAH -->
+    <div class="event-card">
 
-    <div class="event-card reveal">
-
-      <p class="section-label">
-        Saturday
-      </p>
+      <p class="section-label">Saturday</p>
 
       <h3>Nikkah & Mylanchi Night</h3>
 
       <div class="ornament">✦</div>
 
-      <p class="event-date">
-        02 January 2027
-      </p>
+      <p class="event-date">02 January 2027</p>
 
-      <p>
-        After Maghrib Prayer
-      </p>
+      <p>After Maghrib Prayer</p>
 
-      <p>
-        <strong>7:00 PM onwards</strong>
-      </p>
+      <p><strong>7:00 PM onwards</strong></p>
 
       <br>
 
-      <p>
-        <strong>Venue</strong>
-      </p>
+      <p><strong>Venue</strong></p>
 
       <p>
         Willow River
@@ -440,25 +724,17 @@ button:focus-visible,a:focus-visible{
 
     </div>
 
-    <!-- WEDDING -->
+    <div class="event-card">
 
-    <div class="event-card reveal">
-
-      <p class="section-label">
-        Sunday
-      </p>
+      <p class="section-label">Sunday</p>
 
       <h3>Wedding Celebration</h3>
 
       <div class="ornament">✦</div>
 
-      <p class="event-date">
-        03 January 2027
-      </p>
+      <p class="event-date">03 January 2027</p>
 
-      <p>
-        <strong>12:00 PM onwards</strong>
-      </p>
+      <p><strong>12:00 PM onwards</strong></p>
 
       <br>
 
@@ -469,9 +745,7 @@ button:focus-visible,a:focus-visible{
 
       <br>
 
-      <p>
-        <strong>Venue</strong>
-      </p>
+      <p><strong>Venue</strong></p>
 
       <p>
         Willow River
@@ -485,373 +759,21 @@ button:focus-visible,a:focus-visible{
 
 </section>
 
-
 <!-- COUNTDOWN -->
 
 <section class="section" id="countdown">
 
-  <div class="reveal">
+  <p class="section-label">Counting Every Moment</p>
 
-    <p class="section-label">
-      Counting Every Moment
-    </p>
-
-    <h2 class="section-title">
-      Countdown To Our Nikkah
-    </h2>
-
-    <div class="ornament">❀ ✦ ❀</div>
-
-    <p>
-      Until our beautiful beginning
-    </p>
-
-    <div class="countdown">
-
-      <div class="time-box">
-        <span id="days">00</span>
-        <small>Days</small>
-      </div>
-
-      <div class="time-box">
-        <span id="hours">00</span>
-        <small>Hours</small>
-      </div>
-
-      <div class="time-box">
-        <span id="minutes">00</span>
-        <small>Minutes</small>
-      </div>
-
-      <div class="time-box">
-        <span id="seconds">00</span>
-        <small>Seconds</small>
-      </div>
-
-    </div>
-
-    <p id="countdown-status" aria-live="polite"></p>
-
-  </div>
-
-</section>
-
-
-<!-- LOCATION -->
-
-<section class="section" id="location">
-
-  <div class="card reveal">
-
-    <p class="section-label">
-      Find Your Way
-    </p>
-
-    <h2 class="section-title">
-      Wedding Venue
-    </h2>
-
-    <div class="ornament">✦</div>
-
-    <h3 style="
-      font-size:27px;
-      color:var(--green);
-      margin:20px 0;
-    ">
-      Willow River
-    </h3>
-
-    <p>
-      Groom's House
-    </p>
-
-    <br>
-
-    <p>
-      We look forward to welcoming
-      you and your family
-      to our celebrations.
-    </p>
-
-    <a
-      href="https://maps.app.goo.gl/Wf7CCFfStc3Mzbfu5?g_st=ac"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="map-button"
-    >
-      📍 Open Google Maps
-    </a>
-
-  </div>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer class="footer">
-
-  <div class="ornament">❀ ✦ ❀</div>
-
-  <h2>
-    Musthak Moosa
-    <br>
-    &
-    <br>
-    Tanzeem Musthak
+  <h2 class="section-title">
+    Countdown To Our Nikkah
   </h2>
 
-  <p>
-    Cordially invite you and your family
-    to join us and bless the couple
-    on this joyous occasion.
-  </p>
-
-  <div class="ornament">✦</div>
-
-  <div class="footer-names">
-    Akhil Noah & Amina Noureen
-  </div>
-
-  <p>
-    Nikkah & Mylanchi Night
-    <br>
-    02 January 2027
-    <br><br>
-    Wedding Celebration
-    <br>
-    03 January 2027
-  </p>
-
   <div class="ornament">❀ ✦ ❀</div>
 
-  <p>
-    With love, prayers and blessings,
-    <br>
-    we look forward to celebrating with you.
-  </p>
+  <p>Until our beautiful beginning</p>
 
-</footer>
-<script>
-"use strict";
+  <div class="countdown">
 
-/* =========================================
-   OPENING INVITATION
-========================================= */
-
-const openingScreen =
-  document.getElementById("opening-screen");
-
-const openButton =
-  document.getElementById("openInvite");
-
-function openInvitation(){
-
-  openingScreen.classList.add("hidden");
-
-  document.body.classList.remove("locked");
-
-  setTimeout(function(){
-    openingScreen.style.display="none";
-  },1100);
-
-  startFlowerShower();
-}
-
-openButton.addEventListener("click",openInvitation);
-
-
-/* =========================================
-   PREMIUM FALLING FLOWER PETALS
-========================================= */
-
-const flowerContainer =
-  document.getElementById("flowers");
-
-const petalSymbols=[
-  "🌸",
-  "🌷",
-  "❀",
-  "✿",
-  "🌺"
-];
-
-let flowerTimer=null;
-
-function createPetal(){
-
-  if(document.hidden) return;
-
-  const petal=document.createElement("span");
-
-  petal.className="petal";
-
-  petal.textContent=
-    petalSymbols[
-      Math.floor(Math.random()*petalSymbols.length)
-    ];
-
-  const size=14+Math.random()*15;
-
-  const duration=7+Math.random()*7;
-
-  const drift=(Math.random()-.5)*180;
-
-  petal.style.left=
-    Math.random()*100+"%";
-
-  petal.style.fontSize=size+"px";
-
-  petal.style.animationDuration=
-    duration+"s";
-
-  petal.style.setProperty(
-    "--drift",drift+"px"
-  );
-
-  flowerContainer.appendChild(petal);
-
-  petal.addEventListener("animationend",function(){
-    petal.remove();
-  },{once:true});
-
-}
-
-function startFlowerShower(){
-
-  if(flowerTimer!==null) return;
-
-  if(window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches) return;
-
-  for(let i=0;i<12;i++){
-    setTimeout(createPetal,i*130);
-  }
-
-  flowerTimer=setInterval(createPetal,350);
-
-}
-
-
-/* =========================================
-   NIKKAH COUNTDOWN
-   02 JANUARY 2027, 7:00 PM INDIA TIME
-========================================= */
-
-const targetDate=
-  new Date("2027-01-02T19:00:00+05:30").getTime();
-
-const daysElement=
-  document.getElementById("days");
-
-const hoursElement=
-  document.getElementById("hours");
-
-const minutesElement=
-  document.getElementById("minutes");
-
-const secondsElement=
-  document.getElementById("seconds");
-
-const countdownStatus=
-  document.getElementById("countdown-status");
-
-function padNumber(number){
-  return String(number).padStart(2,"0");
-}
-
-function updateCountdown(){
-
-  const now=Date.now();
-
-  const remaining=Math.max(0,targetDate-now);
-
-  const totalSeconds=Math.floor(remaining/1000);
-
-  const days=Math.floor(totalSeconds/86400);
-
-  const hours=Math.floor(
-    (totalSeconds%86400)/3600
-  );
-
-  const minutes=Math.floor(
-    (totalSeconds%3600)/60
-  );
-
-  const seconds=totalSeconds%60;
-
-  daysElement.textContent=padNumber(days);
-
-  hoursElement.textContent=padNumber(hours);
-
-  minutesElement.textContent=padNumber(minutes);
-
-  secondsElement.textContent=padNumber(seconds);
-
-  if(remaining<=0){
-
-    countdownStatus.textContent=
-      "Alhamdulillah! Our blessed day has arrived.";
-
-  }else{
-
-    countdownStatus.textContent=
-      "02 January 2027 | 7:00 PM IST";
-
-  }
-
-}
-
-updateCountdown();
-
-setInterval(updateCountdown,1000);
-
-
-/* =========================================
-   SMOOTH SCROLL REVEAL
-========================================= */
-
-const revealElements=
-  document.querySelectorAll(".reveal");
-
-if("IntersectionObserver" in window){
-
-  const observer=new IntersectionObserver(
-    function(entries,observerInstance){
-
-      entries.forEach(function(entry){
-
-        if(entry.isIntersecting){
-
-          entry.target.classList.add("visible");
-
-          observerInstance.unobserve(entry.target);
-
-        }
-
-      });
-
-    },
-    {
-      threshold:0.08,
-      rootMargin:"0px 0px 30px 0px"
-    }
-  );
-
-  revealElements.forEach(function(element){
-    observer.observe(element);
-  });
-
-}else{
-
-  revealElements.forEach(function(element){
-    element.classList.add("visible");
-  });
-
-}
-
-</script>
-
-</body>
-</html>
+    <div class="time-box">
+      <span id="days">00</
